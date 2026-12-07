@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-burgundy: #4A0E1C;
+  --color-royal-burgundyDark: #2E0710;
+  --color-royal-emerald: #0F3D3E;
+  --color-royal-emeraldDark: #082425;
+  --color-royal-gold: #C5A059;
+  --color-royal-goldLight: #E5C687;
+  --color-royal-goldDark: #9A7836;
+  --color-royal-cream: #FAF7F2;
+  --color-royal-creamDark: #F0EAE0;
+  --color-royal-charcoal: #1E1B18;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.3s ease-out;
+  @keyframes fade-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+:root {
+  --content-width: 80rem;
+  --section-space: clamp(4.5rem, 8vw, 6.5rem);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 7.5rem;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-royal-cream);
+    color: var(--color-royal-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-royal-goldLight);
+    color: var(--color-royal-burgundyDark);
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; }
+  ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    cursor: pointer;
+    background: #E5C687;
+    border-radius: 999px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    background: #4A0E1C;
+    border: 3px solid #C5A059;
+    cursor: pointer;
+    margin-top: -8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .section-shell {
+    width: min(calc(100% - 2rem), var(--content-width));
+    margin-inline: auto;
+  }
+
+  .section-space {
+    padding-block: var(--section-space);
+  }
+
+  .section-intro {
+    max-width: 48rem;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .section-copy {
+    font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+    line-height: 1.7;
+  }
+
+  .card-title {
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 5.7vw, 5.25rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.99;
+  }
+
+  .form-step-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+}
+
+@media (min-width: 640px) {
+  .section-shell {
+    width: min(calc(100% - 3rem), var(--content-width));
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-shell {
+    width: min(calc(100% - 4rem), var(--content-width));
+  }
+}
